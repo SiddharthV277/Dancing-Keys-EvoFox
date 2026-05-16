@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #06060c;
+  --color-surface: #0c0c16;
+  --color-card: #10101e;
+  --color-border: #1a1a30;
+  --color-accent: #7c3aed;
+  --color-accent-light: #a855f7;
+  --color-pink: #ec4899;
+  --color-dim: #4a4a6a;
+}
+
+@font-face {
+  font-family: 'Inter';
+  src: url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap');
+}
+
+body {
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  background: var(--color-bg);
+  margin: 0;
+  overflow: hidden;
+  user-select: none;
+}
+
+/* Pulsing orb canvas */
+.orb-canvas {
+  filter: blur(0px);
+  transition: filter 0.1s;
+}
+
+/* Keyframes */
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes pulse-ring {
+  0%, 100% { opacity: 0.15; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(1.08); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+.animate-spin-slow { animation: spin-slow 20s linear infinite; }
+.animate-pulse-ring { animation: pulse-ring 3s ease-in-out infinite; }
+.animate-float { animation: float 4s ease-in-out infinite; }
